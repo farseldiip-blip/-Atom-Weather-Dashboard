@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Core Palette === */
+  --color-midnight: #0B1120;
+  --color-midnight-light: #111827;
+  --color-midnight-lighter: #1A2332;
+  --color-slate-deep: #1E293B;
+  --color-slate-mid: #334155;
+  --color-slate-soft: #64748B;
+  --color-silver: #94A3B8;
+  --color-silver-light: #CBD5E1;
+  --color-cloud: #E2E8F0;
+  --color-mist: #F1F5F9;
+  --color-snow: #F8FAFC;
+
+  /* === Accent Colors === */
+  --color-amber-warm: #F59E0B;
+  --color-amber-glow: #FBBF24;
+  --color-amber-light: #FDE68A;
+  --color-rain-blue: #3B82F6;
+  --color-rain-deep: #2563EB;
+  --color-rain-light: #93C5FD;
+  --color-storm-violet: #8B5CF6;
+  --color-storm-deep: #7C3AED;
+  --color-frost-cyan: #06B6D4;
+  --color-frost-light: #67E8F9;
+  --color-success: #10B981;
+  --color-danger: #EF4444;
+
+  /* === Typography === */
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* === Spacing Scale === */
+  --spacing-18: 4.5rem;
+  --spacing-88: 22rem;
+  --spacing-128: 32rem;
+
+  /* === Border Radius === */
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+  --radius-button: 0.75rem;
+
+  /* === Animations === */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-fade-in: fade-in 0.6s ease-out;
+  --animate-slide-up: slide-up 0.5s ease-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rain-fall {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+/* === Global Styles === */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-midnight);
+  color: var(--color-snow);
+  overflow-x: hidden;
+  min-height: 100dvh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* === Light Mode === */
+html.light body {
+  background-color: #F0F2F5;
+  color: #1E293B;
+}
+
+html.light .glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+html.light .glass-light {
+  background: rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+html.light .text-white {
+  color: #1E293B;
+}
+
+html.light .text-silver {
+  color: #64748B;
+}
+
+html.light .text-silver-light {
+  color: #475569;
+}
+
+html.light .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+html.light .bg-white\/8 {
+  background-color: rgba(59, 130, 246, 0.08);
+}
+
+html.light .hover\:bg-white\/5:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+html.light .hover\:bg-white\/4:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* === Scrollbar Styling === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-mid);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-soft);
+}
+
+/* === Glassmorphism Utility === */
+.glass {
+  background: rgba(11, 17, 32, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* === Focus Ring === */
+*:focus-visible {
+  outline: 2px solid var(--color-rain-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
